@@ -1,9 +1,10 @@
 #!/bin/sh
 SRCDIR="${HOME}/Source/limusic"
 FILESDIR="$(pwd)/files"
-PV="1.4.1"
+PV="1.5.0"
 
 cd "${SRCDIR}"
+git pull
 git checkout "v${PV}"
 
 rm -rf vendor
