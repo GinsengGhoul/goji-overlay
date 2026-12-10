@@ -1,0 +1,110 @@
+diff --git a/.cargo/config.toml b/.cargo/config.toml
+index 9cb335b70a..cbf0086883 100644
+--- a/.cargo/config.toml
++++ b/.cargo/config.toml
+@@ -14,3 +14,39 @@ xtask-gate = "run --locked -p xtask --no-default-features -- ci"
+ # they must hold for any cargo invocation, also one that never reads this file.
+ [target.'cfg(all(windows, target_env = "msvc"))']
+ rustflags = ["-Clink-arg=/DELAYLOAD:opengl32.dll", "-Clink-arg=delayimp.lib"]
++
++[source.crates-io]
++replace-with = "vendored-sources"
++
++[source."git+https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72"]
++git = "https://github.com/storytold/craft-ai-integrations"
++rev = "d94a3593adcff504eaaad9e5aee4c84fd2f07a72"
++replace-with = "vendored-sources"
++
++[source."git+https://github.com/storytold/craft-libs?rev=16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d"]
++git = "https://github.com/storytold/craft-libs"
++rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d"
++replace-with = "vendored-sources"
++
++[source."git+https://github.com/storytold/egui.git?rev=c4550042e06a4bb43b2c453464b21e247e295dff"]
++git = "https://github.com/storytold/egui.git"
++rev = "c4550042e06a4bb43b2c453464b21e247e295dff"
++replace-with = "vendored-sources"
++
++[source."git+https://github.com/storytold/winit.git?rev=3fd7ae64762f82a73b78bd24f453f82c4291067d"]
++git = "https://github.com/storytold/winit.git"
++rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d"
++replace-with = "vendored-sources"
++
++[source."git+https://github.com/storytold/winprint.rs?rev=64e7afd4d1483512385012c340ecaaaf0f3beb7f"]
++git = "https://github.com/storytold/winprint.rs"
++rev = "64e7afd4d1483512385012c340ecaaaf0f3beb7f"
++replace-with = "vendored-sources"
++
++[source."git+https://github.com/storytold/winprint.rs?rev=96e4a323c54622a05e907c27cb90feb36fb380c7"]
++git = "https://github.com/storytold/winprint.rs"
++rev = "96e4a323c54622a05e907c27cb90feb36fb380c7"
++replace-with = "vendored-sources"
++
++[source.vendored-sources]
++directory = "vendor"
+diff --git a/Cargo.lock b/Cargo.lock
+index dc4c3112c5..ed08ec3393 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -11309,33 +11309,3 @@ dependencies = [
+  "syn 3.0.10",
+  "winnow",
+ ]
+-
+-[[patch.unused]]
+-name = "egui_demo_lib"
+-version = "0.37.0"
+-source = "git+https://github.com/storytold/egui.git?rev=c4550042e06a4bb43b2c453464b21e247e295dff#c4550042e06a4bb43b2c453464b21e247e295dff"
+-
+-[[patch.unused]]
+-name = "egui_inspection"
+-version = "0.37.0"
+-source = "git+https://github.com/storytold/egui.git?rev=c4550042e06a4bb43b2c453464b21e247e295dff#c4550042e06a4bb43b2c453464b21e247e295dff"
+-
+-[[patch.unused]]
+-name = "egui_system_font_provider"
+-version = "0.37.0"
+-source = "git+https://github.com/storytold/egui.git?rev=c4550042e06a4bb43b2c453464b21e247e295dff#c4550042e06a4bb43b2c453464b21e247e295dff"
+-
+-[[patch.unused]]
+-name = "hayro-cmap"
+-version = "0.1.0"
+-source = "git+https://github.com/storytold/craft-libs?rev=16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d#16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d"
+-
+-[[patch.unused]]
+-name = "hayro-postscript"
+-version = "0.1.0"
+-source = "git+https://github.com/storytold/craft-libs?rev=16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d#16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d"
+-
+-[[patch.unused]]
+-name = "krilla"
+-version = "0.8.2"
+-source = "git+https://github.com/storytold/craft-libs?rev=16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d#16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d"
+diff --git a/Cargo.toml b/Cargo.toml
+index 38ab795c9d..430a5dfa41 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -358,13 +358,10 @@ opt-level = 3
+ # Keep the complete egui family and native event bridge on reviewed fork commits.
+ 
+ [patch.crates-io]
+-krilla = { git = "https://github.com/storytold/craft-libs", rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d" }
+ hayro = { git = "https://github.com/storytold/craft-libs", rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d" }
+ hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d" }
+ hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d" }
+ hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d" }
+-hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d" }
+-hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d" }
+ linesweeper = { git = "https://github.com/storytold/craft-libs", rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d" }
+ vello_common = { git = "https://github.com/storytold/craft-libs", rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d" }
+ vello_cpu = { git = "https://github.com/storytold/craft-libs", rev = "16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d" }
+@@ -378,8 +375,6 @@ egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a
+ egui_glow = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+ egui_extras = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+ egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+-egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+ eframe = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+-egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+-egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
++#egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+ winit = { git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
