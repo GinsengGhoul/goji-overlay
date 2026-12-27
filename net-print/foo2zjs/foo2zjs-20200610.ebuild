@@ -16,7 +16,6 @@ RDEPEND="net-print/cups
 	virtual/udev"
 DEPEND="$RDEPEND"
 BDEPEND="app-arch/unzip
-	app-editors/vim
 	net-misc/wget
 	sys-apps/ed
 	app-alternatives/bc
