@@ -1,7 +1,7 @@
 #!/bin/sh
 SRCDIR="${HOME}/Source/limusic"
 FILESDIR="$(pwd)/files"
-PV="1.5.0"
+PV="1.6.0"
 
 cd "${SRCDIR}"
 git pull
