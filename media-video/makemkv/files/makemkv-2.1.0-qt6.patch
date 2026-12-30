@@ -1,0 +1,89 @@
+diff --git a/configure b/configure
+index d8f7bc3..3266649 100755
+--- a/configure
++++ b/configure
+@@ -18377,6 +18377,44 @@ printf "%s\n" "yes" >&6; }
+ 
+ fi
+ 
++fi
++
++  if test "$qt_ok" = "no"
++then :
++
++    pkg_failed=no
++    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for Qt6Core Qt6Gui Qt6Widgets Qt6DBus Qt6Core5Compat" >&5
++    printf %s "checking for Qt6Core Qt6Gui Qt6Widgets Qt6DBus Qt6Core5Compat... " >&6; }
++
++    if test -n "$PKG_CONFIG" && \
++      ($PKG_CONFIG --exists --print-errors "Qt6Core Qt6Gui Qt6Widgets Qt6DBus Qt6Core5Compat") 2>&5; then
++      pkg_cv_qt6_CFLAGS=`$PKG_CONFIG --cflags "Qt6Core Qt6Gui Qt6Widgets Qt6DBus Qt6Core5Compat" 2>/dev/null`
++      test "x$?" != "x0" && pkg_failed=yes
++      pkg_cv_qt6_LIBS=`$PKG_CONFIG --libs "Qt6Core Qt6Gui Qt6Widgets Qt6DBus Qt6Core5Compat" 2>/dev/null`
++      test "x$?" != "x0" && pkg_failed=yes
++    else
++      pkg_failed=yes
++    fi
++
++    if test $pkg_failed = no; then
++      { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
++      printf "%s\n" "yes" >&6; }
++      QT_INC="$pkg_cv_qt6_CFLAGS";
++      QT_CFLAGS="-fPIC -std=c++17";
++      QT_LIB="$pkg_cv_qt6_LIBS";
++      qt6_libexec=`$PKG_CONFIG --variable libexecdir "Qt6Core" 2>/dev/null`;
++      if test -x "$qt6_libexec/moc"; then
++        QT_MOC="$qt6_libexec/moc";
++      else
++        qt6_host_bins=`$PKG_CONFIG --variable host_bins "Qt6Core" 2>/dev/null`;
++        QT_MOC="$qt6_host_bins/moc";
++      fi
++      qt_ok=yes
++    else
++      { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
++      printf "%s\n" "no" >&6; }
++    fi
++
+ fi
+ 
+   if test "$qt_ok" = "no"
+diff --git a/makemkvgui/src/qtgui.h b/makemkvgui/src/qtgui.h
+index 58174eb..3b8481e 100644
+--- a/makemkvgui/src/qtgui.h
++++ b/makemkvgui/src/qtgui.h
+@@ -46,7 +46,11 @@
+ #include <QtWidgets/QProgressBar>
+ #include <QtWidgets/QStackedWidget>
+ #include <QtWidgets/QComboBox>
++#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
++#include <QtGui/QAction>
++#else
+ #include <QtWidgets/QAction>
++#endif
+ #include <QtWidgets/QCheckBox>
+ #include <QtWidgets/QGridLayout>
+ #include <QtWidgets/QBoxLayout>
+ diff --git a/makemkvgui/src/dirselectbox.cpp b/makemkvgui/src/dirselectbox.cpp
+--- a/makemkvgui/src/dirselectbox.cpp
++++ b/makemkvgui/src/dirselectbox.cpp
+@@ -121,7 +121,7 @@ void CDirSelectBox::SlotButtonPressed()
+             if ( (dir.at(dlen-(alen+1))==QLatin1Char('/')) ||
+                  (dir.at(dlen-(alen+1))==QLatin1Char('\\')) )
+             {
+-                if (dir.endsWith(appendName)) {
++                if (dir.endsWith(*appendName)) {
+                     dir.chop(alen+1);
+                 }
+             }
+diff --git a/makemkvgui/src/mainwnd.cpp b/makemkvgui/src/mainwnd.cpp
+--- a/makemkvgui/src/mainwnd.cpp
++++ b/makemkvgui/src/mainwnd.cpp
+@@ -35,7 +35,7 @@ static const Qt::WindowFlags mainWindowFlags =
+     Qt::MacWindowToolBarButtonHint |
+     Qt::WindowMinMaxButtonsHint ;
+ #else
+-    0;
++    Qt::WindowFlags();
+ #endif
+ 
+ MainWnd::MainWnd(CGUIApClient* App,const char* AppDir)

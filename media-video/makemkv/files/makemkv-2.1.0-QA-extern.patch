@@ -1,0 +1,21 @@
+--- a/mmgpl/mmgpl.cpp
++++ b/mmgpl/mmgpl.cpp
+@@ -30,7 +30,6 @@
+ #endif
+ 
+ 
+-extern "C"
+ int main(int argc,char **argv)
+ {
+     if (argc <= 1)
+--- a/makemkvgui/src/main.cpp
++++ b/makemkvgui/src/main.cpp
+@@ -149,7 +149,7 @@
+ }
+ 
+ #if !defined(QT_NEEDS_QMAIN)
+-extern "C" int main(int argc, char **argv)
++int main(int argc, char **argv)
+ {
+     return qMain(argc,argv);
+ }

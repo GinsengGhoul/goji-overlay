@@ -1,0 +1,10 @@
+--- a/libdriveio/src/libdriveio.vers
++++ b/libdriveio/src/libdriveio.vers
+@@ -12,7 +12,6 @@
+   DriveInfoList_Deserialize;
+   DriveInfoList_GetSerializedChunkSize;
+   DriveInfoList_GetSerializedChunkInfo;
+-  DriveIoQuery;
+   DriveIoQueryCreate;
+   DriveIoQueryAdd;
+   DriveIoGetInquiryData;
